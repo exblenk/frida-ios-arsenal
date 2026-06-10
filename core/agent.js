@@ -8,18 +8,21 @@
 
 // ── Session configuration ───────────────────────────────────────────────
 const CONFIG = {
-    sslBypass:       true,
-    jailbreakBypass: true,
-    antiDebug:       true,
-    apiCapture:      true,
-    cryptoMonitor:   true,
-    reverse:         true,
-    keychainDump:    true,
-    biometricBypass: true,
-    webviewMonitor:  true,
+    sslBypass:         true,
+    jailbreakBypass:   true,
+    antiDebug:         true,
+    apiCapture:        true,
+    cryptoMonitor:     true,
+    reverse:           true,
+    keychainDump:      true,
+    biometricBypass:   true,
+    webviewMonitor:    true,
     pasteboardMonitor: true,
-    sendToHost:      true,   // emit structured events to the Python bridge
-    verbose:         true,
+    fileMonitor:       true,
+    nslogMonitor:      true,
+    userDefaultsMonitor: true,
+    sendToHost:        true,   // emit structured events to the Python bridge
+    verbose:           true,
 };
 
 // ── Tiny colored logger ─────────────────────────────────────────────────
@@ -40,16 +43,19 @@ const ctx = { log: log, emit: emit, CONFIG: CONFIG };
 
 // ── Module registry ─────────────────────────────────────────────────────
 const MODULES = [
-    ["sslBypass",         "ssl-bypass"],
-    ["jailbreakBypass",   "jailbreak-bypass"],
-    ["antiDebug",         "anti-debug"],
-    ["apiCapture",        "api-capture"],
-    ["cryptoMonitor",     "crypto-monitor"],
-    ["reverse",           "reverse"],
-    ["keychainDump",      "keychain-dump"],
-    ["biometricBypass",   "biometric-bypass"],
-    ["webviewMonitor",    "webview-monitor"],
-    ["pasteboardMonitor", "pasteboard-monitor"],
+    ["sslBypass",           "ssl-bypass"],
+    ["jailbreakBypass",     "jailbreak-bypass"],
+    ["antiDebug",           "anti-debug"],
+    ["apiCapture",          "api-capture"],
+    ["cryptoMonitor",       "crypto-monitor"],
+    ["reverse",             "reverse"],
+    ["keychainDump",        "keychain-dump"],
+    ["biometricBypass",     "biometric-bypass"],
+    ["webviewMonitor",      "webview-monitor"],
+    ["pasteboardMonitor",   "pasteboard-monitor"],
+    ["fileMonitor",         "file-monitor"],
+    ["nslogMonitor",        "nslog-monitor"],
+    ["userDefaultsMonitor", "userdefaults-monitor"],
 ];
 
 function boot() {

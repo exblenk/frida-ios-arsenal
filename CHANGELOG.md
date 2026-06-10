@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here.
 
+## [0.3.0]
+### Added
+- `file-monitor` module — logs file I/O (`open`, `NSData writeToFile:`).
+- `nslog-monitor` module — captures `NSLog` output.
+- `userdefaults-monitor` module — logs `NSUserDefaults` reads/writes.
+- `tools/traffic_report.py` — turns `traffic.jsonl` into a Markdown report.
+- `docs/ARCHITECTURE.md` — module contract + event channel reference.
+
 ## [0.2.0]
 ### Added
 - `keychain-dump` module — hooks `SecItem*` to log keychain access.
