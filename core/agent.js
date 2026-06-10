@@ -14,6 +14,10 @@ const CONFIG = {
     apiCapture:      true,
     cryptoMonitor:   true,
     reverse:         true,
+    keychainDump:    true,
+    biometricBypass: true,
+    webviewMonitor:  true,
+    pasteboardMonitor: true,
     sendToHost:      true,   // emit structured events to the Python bridge
     verbose:         true,
 };
@@ -35,16 +39,17 @@ function emit(channel, data) {
 const ctx = { log: log, emit: emit, CONFIG: CONFIG };
 
 // ── Module registry ─────────────────────────────────────────────────────
-// In a real Frida bundle these are concatenated/compiled together. Each
-// module file exports install(ctx). Here we reference them by global name
-// so the agent works both bundled and via simple -l loading.
 const MODULES = [
-    ["sslBypass",       "ssl-bypass"],
-    ["jailbreakBypass", "jailbreak-bypass"],
-    ["antiDebug",       "anti-debug"],
-    ["apiCapture",      "api-capture"],
-    ["cryptoMonitor",   "crypto-monitor"],
-    ["reverse",         "reverse"],
+    ["sslBypass",         "ssl-bypass"],
+    ["jailbreakBypass",   "jailbreak-bypass"],
+    ["antiDebug",         "anti-debug"],
+    ["apiCapture",        "api-capture"],
+    ["cryptoMonitor",     "crypto-monitor"],
+    ["reverse",           "reverse"],
+    ["keychainDump",      "keychain-dump"],
+    ["biometricBypass",   "biometric-bypass"],
+    ["webviewMonitor",    "webview-monitor"],
+    ["pasteboardMonitor", "pasteboard-monitor"],
 ];
 
 function boot() {
@@ -70,13 +75,10 @@ function boot() {
     log.ok("ready — use arsenal.* helpers in the REPL");
 }
 
-// Registration hook used by module files when loaded separately.
 globalThis.__arsenal_modules = globalThis.__arsenal_modules || {};
 globalThis.__arsenal_register = function (name, mod) {
     globalThis.__arsenal_modules[name] = mod;
 };
-
-// Expose shared ctx so module files loaded after agent.js can grab it.
 globalThis.__arsenal_ctx = ctx;
 
 if (typeof ObjC !== "undefined" && ObjC.available) setImmediate(boot);

@@ -1,0 +1,17 @@
+{
+  "root": true,
+  "env": { "es2021": true },
+  "parserOptions": { "ecmaVersion": 2021, "sourceType": "script" },
+  "globals": {
+    "ObjC": "readonly", "Process": "readonly", "Module": "readonly",
+    "Interceptor": "readonly", "NativeCallback": "readonly", "NativeFunction": "readonly",
+    "ApiResolver": "readonly", "Frida": "readonly", "send": "readonly", "recv": "readonly",
+    "ptr": "readonly", "NULL": "readonly", "hexdump": "readonly", "rpc": "writable",
+    "setImmediate": "readonly", "setInterval": "readonly", "clearInterval": "readonly",
+    "globalThis": "writable", "module": "writable"
+  },
+  "rules": {
+    "no-unused-vars": "warn",
+    "no-empty": "off"
+  }
+}

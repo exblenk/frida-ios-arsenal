@@ -1,0 +1,16 @@
+{
+  "name": "frida-ios-arsenal",
+  "version": "0.2.0",
+  "description": "A modular Frida-powered toolkit for iOS dynamic instrumentation, API analysis & reverse engineering.",
+  "scripts": {
+    "lint": "eslint core modules",
+    "build": "frida-compile core/agent.js -o dist/arsenal.js"
+  },
+  "keywords": ["frida", "ios", "security", "reverse-engineering", "instrumentation"],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/frida-gum": "^18.0.0",
+    "eslint": "^8.57.0",
+    "frida-compile": "^16.4.0"
+  }
+}
